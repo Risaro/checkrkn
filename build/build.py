@@ -28,6 +28,9 @@ SAFE = [
 FULL_ONLY = [
     ("shadow_gov", "https://raw.githubusercontent.com/shadow-netlab/traffic-guard-lists/refs/heads/main/public/government_networks.list", "text"),
 ]
+# Sources caught by honeypots: home and mobile addresses (one CGNAT address of a mobile
+# operator is shared by thousands of users), so the spared countries are cut from them too.
+SPARED_SAFE = {"checkrkn_honeypot"}
 AGGRESSIVE = [
     ("ipsum_l3", "https://raw.githubusercontent.com/stamparm/ipsum/master/levels/3.txt", "text"),
     ("cins_badguys", "https://cinsscore.com/list/ci-badguys.txt", "text"),
@@ -197,10 +200,22 @@ def main():
         never.extend(nets)
         stats["sources"][name] = {"role": "never_block", "count": len(nets), "state": state}
 
+    spare, spare_state = ripe_country_nets(SPARE_COUNTRIES)
+    stats["sources"]["ripe_spare"] = {"role": "spare_countries", "countries": sorted(SPARE_COUNTRIES),
+                                      "count": len(spare or []), "state": spare_state}
+
     safe = []
     for name, url, kind in SAFE:
         nets, state = load_source(name, url, kind)
         good = [n for n in nets if not bad_scope(n) and not wide(n, name)]
+        if name in SPARED_SAFE:
+            if spare is None:
+                stats["sources"][name] = {"role": "safe", "count": 0, "state": state + "; skipped: no country data"}
+                continue
+            kept = [n for n, hit in overlapping(good, spare) if not hit]
+            stats["sources"][name] = {"role": "safe", "count": len(kept), "dropped_spared": len(good) - len(kept), "state": state}
+            safe.extend(kept)
+            continue
         safe.extend(good)
         stats["sources"][name] = {"role": "safe", "count": len(good), "state": state}
 
@@ -211,9 +226,6 @@ def main():
         full_only.extend(good)
         stats["sources"][name] = {"role": "full_only", "count": len(good), "state": state}
 
-    spare, spare_state = ripe_country_nets(SPARE_COUNTRIES)
-    stats["sources"]["ripe_spare"] = {"role": "spare_countries", "countries": sorted(SPARE_COUNTRIES),
-                                      "count": len(spare or []), "state": spare_state}
     aggressive = []
     for name, url, kind in AGGRESSIVE:
         nets, state = load_source(name, url, kind)
