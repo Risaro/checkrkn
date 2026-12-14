@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-14T18:50:31+00:00",
+  "built_at": "2026-12-14T18:54:03+00:00",
   "sources": {
     "cloudflare_v4": {
       "role": "never_block",
@@ -21,8 +21,8 @@
     },
     "active_bans": {
       "role": "safe",
-      "active": 812,
-      "count": 798,
+      "active": 813,
+      "count": 799,
       "state": "fresh"
     },
     "rkn_scanners": {
