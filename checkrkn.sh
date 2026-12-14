@@ -199,7 +199,7 @@ for x in json.load(sys.stdin)["nftables"]:
 }
 
 cmd_ports() {
-    nft list table inet "$TABLE" >/dev/null 2>&1 || return 0
+    nft list tables 2>/dev/null | grep -Fqx "table inet $TABLE" || return 0
     local p; p=$(open_ports | paste -sd,)
     [ -n "$p" ] || return 0
     printf 'flush set inet %s openports\nadd element inet %s openports { %s }\n' "$TABLE" "$TABLE" "$p" | nft -f -
@@ -234,7 +234,7 @@ set_size() {
 }
 
 cmd_status() {
-    if ! nft list table inet "$TABLE" >/dev/null 2>&1; then warn "Не активен."; return 1; fi
+    if ! nft list tables 2>/dev/null | grep -Fqx "table inet $TABLE"; then warn "Не активен."; return 1; fi
     echo "Блок IPv4: $(set_size block4) диапазонов, IPv6: $(set_size block6)"
     echo "Белый список IPv4: $(set_size allow4), IPv6: $(set_size allow6)"
     echo "Автобан сейчас: IPv4 $(set_size autoban4), IPv6 $(set_size autoban6)"
