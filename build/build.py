@@ -189,6 +189,23 @@ def overlapping(nets, holes):
     return keep
 
 
+def active_bans(directory, now):
+    """Union of independent snapshots. Each row is an IPv4 and UTC expiry."""
+    addresses = set()
+    for path in sorted(directory.glob("*.tsv")):
+        if path.is_symlink() or path.stat().st_size > 4_000_000:
+            raise ValueError(f"invalid source {path.name}")
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            raw, expiry = line.split("\t")
+            ip = ipaddress.IPv4Address(raw)
+            until = int(expiry)
+            if not ip.is_global or ip.is_multicast or until > now + 86500:
+                raise ValueError(f"invalid ban in {path.name} line {number}")
+            if until > now:
+                addresses.add(ip)
+    return [ipaddress.ip_network(ip) for ip in sorted(addresses)]
+
+
 def main():
     CACHE.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
@@ -205,9 +222,18 @@ def main():
                                       "count": len(spare or []), "state": spare_state}
 
     safe = []
+    active = active_bans(ROOT / "sources", int(dt.datetime.now(dt.timezone.utc).timestamp()))
+    kept = [] if spare is None else [n for n, hit in overlapping(active, spare + never) if not hit]
+    stats["sources"]["active_bans"] = {
+        "role": "safe", "active": len(active), "count": len(kept),
+        "state": "fresh" if spare is not None else "skipped: no country data",
+    }
+    safe.extend(kept)
     for name, url, kind in SAFE:
         nets, state = load_source(name, url, kind)
         good = [n for n in nets if not bad_scope(n) and not wide(n, name)]
+        if name == "checkrkn_honeypot" and state == "fresh":
+            (OUT / "honeypot.txt").write_text("".join(f"{n.network_address if n.prefixlen == n.max_prefixlen else n}\n" for n in nets))
         if name in SPARED_SAFE:
             if spare is None:
                 stats["sources"][name] = {"role": "safe", "count": 0, "state": state + "; skipped: no country data"}
