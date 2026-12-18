@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-18T11:52:17+00:00",
+  "built_at": "2026-12-18T12:56:43+00:00",
   "sources": {
     "cloudflare_v4": {
       "role": "never_block",
@@ -84,8 +84,8 @@
     },
     "cins_badguys": {
       "role": "aggressive",
-      "count": 14949,
-      "dropped_spared": 51,
+      "count": 14950,
+      "dropped_spared": 50,
       "state": "fresh"
     },
     "binarydefense": {
@@ -95,7 +95,7 @@
       "state": "fresh"
     }
   },
-  "total_v4": 464682,
+  "total_v4": 464718,
   "total_v6": 7961,
-  "total_v4_addresses": 15934759
+  "total_v4_addresses": 15934834
 }
