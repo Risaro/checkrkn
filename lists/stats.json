@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-21T23:55:38+00:00",
+  "built_at": "2026-12-22T00:45:29+00:00",
   "sources": {
     "cloudflare_v4": {
       "role": "never_block",
@@ -62,8 +62,8 @@
     },
     "checkrkn_honeypot": {
       "role": "safe",
-      "count": 511345,
-      "dropped_spared": 16800,
+      "count": 511760,
+      "dropped_spared": 16814,
       "state": "fresh"
     },
     "shadow_antiscanner": {
@@ -84,18 +84,18 @@
     },
     "cins_badguys": {
       "role": "aggressive",
-      "count": 14929,
-      "dropped_spared": 71,
+      "count": 14931,
+      "dropped_spared": 69,
       "state": "fresh"
     },
     "binarydefense": {
       "role": "aggressive",
-      "count": 2902,
+      "count": 3223,
       "dropped_spared": 36,
       "state": "fresh"
     }
   },
-  "total_v4": 506061,
+  "total_v4": 506175,
   "total_v6": 8320,
-  "total_v4_addresses": 15984459
+  "total_v4_addresses": 15984539
 }
