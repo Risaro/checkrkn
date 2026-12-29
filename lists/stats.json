@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-29T07:19:42+00:00",
+  "built_at": "2026-12-29T20:05:34+00:00",
   "sources": {
     "cloudflare_v4": {
       "role": "never_block",
@@ -21,13 +21,13 @@
     },
     "active_bans": {
       "role": "safe",
-      "active": 562038,
-      "count": 522877,
+      "active": 562030,
+      "count": 522869,
       "state": "fresh"
     },
     "rkn_scanners": {
       "role": "safe",
-      "count": 22548,
+      "count": 22549,
       "state": "fresh"
     },
     "isc_research": {
@@ -62,9 +62,9 @@
     },
     "checkrkn_honeypot": {
       "role": "safe",
-      "count": 565981,
-      "dropped_spared": 19656,
-      "state": "cache (TimeoutError)"
+      "count": 573396,
+      "dropped_spared": 19929,
+      "state": "fresh"
     },
     "shadow_antiscanner": {
       "role": "safe",
@@ -84,8 +84,8 @@
     },
     "cins_badguys": {
       "role": "aggressive",
-      "count": 14918,
-      "dropped_spared": 82,
+      "count": 14895,
+      "dropped_spared": 105,
       "state": "fresh"
     },
     "binarydefense": {
@@ -95,7 +95,7 @@
       "state": "fresh"
     }
   },
-  "total_v4": 557850,
-  "total_v6": 8853,
-  "total_v4_addresses": 16041098
+  "total_v4": 564576,
+  "total_v6": 8911,
+  "total_v4_addresses": 16049161
 }
